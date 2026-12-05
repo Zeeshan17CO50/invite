@@ -1,0 +1,67 @@
+<section id="couple" class="couple-section">
+  <div class="container">
+    
+    <!-- Section Heading -->
+    <div class="section-header">
+      <span class="sub-title">A Match Destined in the Heavens</span>
+      <h2 class="main-title">The Royal Union</h2>
+      <div class="royal-divider">
+        <span class="royal-divider-icon">❦</span>
+      </div>
+      <p class="section-desc">Two families, two hearts, united by grace, tradition, and boundless love.</p>
+    </div>
+
+    <!-- Couple Cards Grid -->
+    <div class="couple-grid">
+      
+      <!-- Groom Card -->
+      <div class="couple-card groom-card">
+        <div class="card-arch-frame">
+          <div class="photo-wrapper">
+            <img [src]="config.couple.groom.image" [alt]="config.couple.groom.fullName" class="couple-photo">
+            <div class="photo-overlay"></div>
+          </div>
+        </div>
+
+        <div class="card-details">
+          <span class="royal-badge">The Groom</span>
+          <h3 class="person-fullname">{{ config.couple.groom.fullName }}</h3>
+          <p class="person-parents">{{ config.couple.groom.parents }}</p>
+          <div class="gold-line"></div>
+          <p class="person-bio">{{ config.couple.groom.bio }}</p>
+        </div>
+      </div>
+
+      <!-- Center Knot / Quote Motif -->
+      <div class="center-knot">
+        <div class="knot-circle">
+          <span class="knot-symbol">❦</span>
+          <span class="knot-and">&</span>
+        </div>
+        <p class="knot-quote">
+          "And among His signs is that He created for you mates from among yourselves, that you may dwell in tranquility with them."
+        </p>
+      </div>
+
+      <!-- Bride Card -->
+      <div class="couple-card bride-card">
+        <div class="card-arch-frame">
+          <div class="photo-wrapper">
+            <img [src]="config.couple.bride.image" [alt]="config.couple.bride.fullName" class="couple-photo">
+            <div class="photo-overlay"></div>
+          </div>
+        </div>
+
+        <div class="card-details">
+          <span class="royal-badge">The Bride</span>
+          <h3 class="person-fullname">{{ config.couple.bride.fullName }}</h3>
+          <p class="person-parents">{{ config.couple.bride.parents }}</p>
+          <div class="gold-line"></div>
+          <p class="person-bio">{{ config.couple.bride.bio }}</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>

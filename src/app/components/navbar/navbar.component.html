@@ -1,0 +1,67 @@
+<header class="royal-navbar">
+  <div class="nav-container">
+
+    <!-- Left: Monogram Crest -->
+    <a href="#hero" class="nav-logo" (click)="scrollToSection('hero'); $event.preventDefault()">
+      <div class="crest-icon">
+        <span class="crest-letter">{{ config.couple.groom.initial }}</span>
+        <span class="crest-amp">&</span>
+        <span class="crest-letter">{{ config.couple.bride.initial }}</span>
+      </div>
+      <div class="crest-text">
+        <span class="crest-title">The Siddique Wedding</span>
+        <span class="crest-subtitle">{{ config.date.displayDate | slice:0:16 }}</span>
+      </div>
+    </a>
+
+    <!-- Desktop Nav Links -->
+    <nav class="nav-links">
+      <button class="nav-link" (click)="scrollToSection('couple')">Our Story</button>
+      <button class="nav-link" (click)="scrollToSection('timeline')">Celebrations</button>
+      <button class="nav-link" (click)="scrollToSection('venues')">Venues</button>
+      <button class="nav-link highlight" (click)="scrollToSection('rsvp')">WhatsApp RSVP</button>
+    </nav>
+
+    <!-- Right Actions -->
+    <div class="nav-actions">
+      <!-- Envelope Reopen Button -->
+      <button class="btn-envelope-reopen" (click)="reopenInvitation()" title="View Envelope Invitation">
+        <span class="icon">✉</span>
+        <span class="text">Invitation Card</span>
+      </button>
+
+      <!-- Music Toggle Pill -->
+      <button class="music-pill" (click)="audioService.togglePlay()" [class.playing]="audioService.isPlaying()"
+        title="Toggle Wedding Nasheed">
+        <span class="music-note">♫</span>
+        <span class="music-label">{{ audioService.isPlaying() ? 'Playing' : 'Muted' }}</span>
+        <span class="equalizer" *ngIf="audioService.isPlaying()">
+          <span class="bar b1"></span>
+          <span class="bar b2"></span>
+          <span class="bar b3"></span>
+        </span>
+      </button>
+
+      <!-- Mobile Hamburger Toggle -->
+      <button class="mobile-toggle" (click)="toggleMobileMenu()" [class.active]="isMobileMenuOpen()"
+        aria-label="Toggle Navigation Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-drawer" [class.open]="isMobileMenuOpen()">
+    <div class="drawer-links">
+      <button class="drawer-link" (click)="scrollToSection('hero')">Home</button>
+      <button class="drawer-link" (click)="scrollToSection('couple')">The Couple's Story</button>
+      <button class="drawer-link" (click)="scrollToSection('timeline')">Celebrations & Events</button>
+      <button class="drawer-link" (click)="scrollToSection('venues')">Venues & Map</button>
+      <button class="drawer-link rsvp-btn" (click)="scrollToSection('rsvp')">RSVP on WhatsApp</button>
+      <button class="drawer-link envelope-btn" (click)="reopenInvitation()">View Royal Envelope</button>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,217 @@
+.rsvp-section {
+  padding: 6rem 0;
+  background: var(--ivory-surface);
+  position: relative;
+}
+
+.rsvp-box {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 3rem 2.5rem;
+
+  @media (max-width: 600px) {
+    padding: 2rem 1.25rem;
+  }
+}
+
+.rsvp-intro {
+  text-align: center;
+  margin-bottom: 2rem;
+
+  .badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #128C7E;
+    background: rgba(18, 140, 126, 0.1);
+    border: 1px solid rgba(18, 140, 126, 0.3);
+    border-radius: 20px;
+    padding: 0.25rem 0.85rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+  }
+
+  .intro-text {
+    font-size: 0.88rem;
+    color: var(--charcoal-600);
+    line-height: 1.5;
+  }
+}
+
+.error-alert {
+  background: rgba(220, 53, 69, 0.1);
+  border: 1px solid #dc3545;
+  color: #721c24;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+
+  label {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--charcoal-900);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+  }
+
+  .form-control {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--charcoal-900);
+    background: var(--ivory-50);
+    border: 1.5px solid rgba(212, 175, 55, 0.4);
+    border-radius: 6px;
+    outline: none;
+    transition: all 0.25s ease;
+
+    &:focus {
+      border-color: var(--gold-dark);
+      box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.2);
+      background: #ffffff;
+    }
+
+    &::placeholder {
+      color: var(--charcoal-400);
+      font-size: 0.85rem;
+    }
+  }
+}
+
+.radio-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+
+  .radio-card {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    background: var(--ivory-100);
+    border: 1.5px solid rgba(212, 175, 55, 0.3);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+
+    input[type="radio"] {
+      display: none;
+    }
+
+    .radio-indicator {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid var(--charcoal-400);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+
+      &::after {
+        content: '';
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--royal-wine);
+        transform: scale(0);
+        transition: transform 0.2s ease;
+      }
+    }
+
+    .radio-label {
+      display: flex;
+      flex-direction: column;
+
+      strong {
+        font-size: 0.85rem;
+        color: var(--charcoal-900);
+      }
+
+      small {
+        font-size: 0.72rem;
+        color: var(--charcoal-600);
+      }
+    }
+
+    &.selected {
+      border-color: var(--royal-wine);
+      background: rgba(61, 18, 31, 0.05);
+
+      .radio-indicator {
+        border-color: var(--royal-wine);
+        &::after {
+          transform: scale(1);
+        }
+      }
+    }
+  }
+}
+
+.conditional-fields {
+  animation: fadeIn 0.3s ease;
+}
+
+.form-actions {
+  margin-top: 2rem;
+}
+
+.btn-whatsapp {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1rem;
+  background: #25D366;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(37, 211, 102, 0.35);
+  transition: all 0.3s ease;
+  animation: waGlowPulse 3s ease-in-out infinite;
+
+  &:hover {
+    background: #1ebe5d;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(37, 211, 102, 0.45);
+  }
+
+  .wa-icon {
+    font-size: 1.25rem;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes waGlowPulse {
+  0%, 100% {
+    box-shadow: 0 6px 18px rgba(37, 211, 102, 0.35);
+    transform: translateY(0);
+  }
+  50% {
+    box-shadow: 0 8px 26px rgba(37, 211, 102, 0.6);
+    transform: translateY(-1px);
+  }
+}

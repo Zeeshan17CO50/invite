@@ -1,0 +1,65 @@
+<aside class="floating-music-player" [class.expanded]="isExpanded()" [class.playing]="audioService.isPlaying()">
+  
+  <!-- Mini Bar Floating Trigger -->
+  <div class="player-pill" (click)="toggleExpand()">
+    
+    <!-- Rotating Vinyl Disc -->
+    <div class="vinyl-disc" [class.spinning]="audioService.isPlaying()">
+      <div class="disc-grooves"></div>
+      <div class="disc-center">
+        <span class="disc-dot"></span>
+      </div>
+    </div>
+
+    <!-- Info text on pill -->
+    <div class="player-info-peek">
+      <span class="track-name">{{ config.music.title }}</span>
+      <span class="track-status">{{ audioService.isPlaying() ? 'Now Playing' : 'Paused' }}</span>
+    </div>
+
+    <!-- Quick Play/Pause Action -->
+    <button class="btn-quick-play" (click)="audioService.togglePlay(); $event.stopPropagation()" [title]="audioService.isPlaying() ? 'Pause' : 'Play'">
+      <span>{{ audioService.isPlaying() ? '⏸' : '▶' }}</span>
+    </button>
+
+  </div>
+
+  <!-- Expanded Drawer -->
+  <div class="player-drawer" *ngIf="isExpanded()">
+    
+    <div class="drawer-header">
+      <span class="royal-tag">Islamic Wedding Nasheed</span>
+      <button class="drawer-close" (click)="toggleExpand()">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <h4 class="drawer-title">{{ config.music.title }}</h4>
+      <p class="drawer-sub">{{ config.music.subtext }}</p>
+
+      <!-- Equalizer Visualizer -->
+      <div class="visualizer" [class.active]="audioService.isPlaying()">
+        <span class="v-bar"></span>
+        <span class="v-bar"></span>
+        <span class="v-bar"></span>
+        <span class="v-bar"></span>
+        <span class="v-bar"></span>
+        <span class="v-bar"></span>
+        <span class="v-bar"></span>
+      </div>
+
+      <!-- Controls -->
+      <div class="drawer-controls">
+        <button class="ctrl-btn mute" (click)="audioService.toggleMute()" [title]="audioService.isMuted() ? 'Unmute' : 'Mute'">
+          <span>{{ audioService.isMuted() ? '🔇' : '🔊' }}</span>
+        </button>
+
+        <button class="ctrl-btn main-play" (click)="audioService.togglePlay()">
+          <span>{{ audioService.isPlaying() ? '⏸ Pause' : '▶ Play Nasheed' }}</span>
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+</aside>

@@ -1,0 +1,332 @@
+<div class="envelope-overlay" 
+     [class.dismissed]="isDismissed()" 
+     *ngIf="!isDismissed()"
+     (click)="onOverlayClick($event)">
+  
+  <!-- Celebratory Fireworks Canvas (Sparks & Golden Firecracker Trails) -->
+  <canvas #fireworksCanvas class="fireworks-canvas" aria-hidden="true"></canvas>
+
+  <!-- Ambient Atmospheric Floating Effects: Rose Petals & Golden Stardust -->
+  <div class="ambient-atmosphere" aria-hidden="true">
+    <!-- Shimmering Golden Stars / Stardust -->
+    <span class="stardust d1">✦</span>
+    <span class="stardust d2">✧</span>
+    <span class="stardust d3">✦</span>
+    <span class="stardust d4">✧</span>
+    <span class="stardust d5">✦</span>
+    <span class="stardust d6">✧</span>
+    <span class="stardust d7">✦</span>
+    <span class="stardust d8">✧</span>
+
+    <!-- Drifting Rose Petals -->
+    <div class="rose-petal p1"></div>
+    <div class="rose-petal p2"></div>
+    <div class="rose-petal p3"></div>
+    <div class="rose-petal p4"></div>
+    <div class="rose-petal p5"></div>
+    <div class="rose-petal p6"></div>
+  </div>
+
+  <!-- Top-Right Skip / Direct Enter Button -->
+  <button class="btn-skip-envelope" (click)="enterCelebration(); $event.stopPropagation()" title="Directly enter website">
+    <span>Skip to Celebration</span>
+    <span class="skip-icon">✕</span>
+  </button>
+
+  <!-- 3D Perspective Scene Container with Dynamic Mouse Physics -->
+  <div class="envelope-scene"
+       (mousemove)="onMouseMove($event)"
+       (mouseleave)="onMouseLeave()">
+    
+    <div class="envelope-wrapper" 
+         [class.opened]="isOpened()"
+         [style.transform]="tiltTransform">
+
+      <!-- The Physical Multi-Flap Royal Envelope Body -->
+      <div class="envelope-box" (click)="!isOpened() ? openEnvelope() : closeEnvelope(); $event.stopPropagation()">
+
+        <!-- 1. Interior Back Wall with Gilded Royal Z&S Watermark Crest -->
+        <div class="envelope-interior">
+          <div class="interior-pattern"></div>
+          <div class="interior-crest">
+            <svg class="interior-crest-svg" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+              <circle cx="50" cy="50" r="46" stroke="#96752c" stroke-width="1.5" stroke-dasharray="2 3"/>
+              <circle cx="50" cy="50" r="41" stroke="#96752c" stroke-width="0.8"/>
+              <!-- Crown -->
+              <path d="M37,23 L43,14 L50,19 L57,14 L63,23 C55,24.5 45,24.5 37,23 Z" fill="#96752c"/>
+              <!-- Laurels -->
+              <path d="M19,55 C16,42 20,31 28,24" stroke="#96752c" stroke-width="1.2"/>
+              <path d="M81,55 C84,42 80,31 72,24" stroke="#96752c" stroke-width="1.2"/>
+              <!-- Interlocking Z&S Glyphs -->
+              <text x="39" y="61" class="interior-char" text-anchor="middle">Z</text>
+              <text x="50.5" y="56" class="interior-amp" text-anchor="middle">&amp;</text>
+              <text x="61" y="62" class="interior-char" text-anchor="middle">S</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 2. The Royal Invitation Letter (Emerges from pocket when unsealed) -->
+        <div class="royal-letter" 
+             [class.revealed]="isOpened()"
+             (click)="$event.stopPropagation()">
+          <div class="letter-parchment">
+            
+            <!-- Ornate Corner Filigree Ornaments -->
+            <div class="filigree corner-tl">
+              <svg viewBox="0 0 40 40" width="34" height="34" fill="none">
+                <path d="M4,36 C4,16 16,4 36,4" stroke="url(#envelopeGoldGrad)" stroke-width="2"/>
+                <path d="M9,36 C9,21 21,9 36,9" stroke="url(#envelopeGoldGrad)" stroke-width="1" stroke-dasharray="2 2"/>
+                <circle cx="16" cy="16" r="2.5" fill="url(#envelopeGoldGrad)"/>
+                <path d="M4,14 C12,14 14,12 14,4" stroke="url(#envelopeGoldGrad)" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <div class="filigree corner-tr">
+              <svg viewBox="0 0 40 40" width="34" height="34" fill="none">
+                <path d="M36,36 C36,16 24,4 4,4" stroke="url(#envelopeGoldGrad)" stroke-width="2"/>
+                <path d="M31,36 C31,21 19,9 4,9" stroke="url(#envelopeGoldGrad)" stroke-width="1" stroke-dasharray="2 2"/>
+                <circle cx="24" cy="16" r="2.5" fill="url(#envelopeGoldGrad)"/>
+                <path d="M36,14 C28,14 26,12 26,4" stroke="url(#envelopeGoldGrad)" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <div class="filigree corner-bl">
+              <svg viewBox="0 0 40 40" width="34" height="34" fill="none">
+                <path d="M4,4 C4,24 16,36 36,36" stroke="url(#envelopeGoldGrad)" stroke-width="2"/>
+                <circle cx="16" cy="24" r="2.5" fill="url(#envelopeGoldGrad)"/>
+              </svg>
+            </div>
+            <div class="filigree corner-br">
+              <svg viewBox="0 0 40 40" width="34" height="34" fill="none">
+                <path d="M36,4 C36,24 24,36 4,36" stroke="url(#envelopeGoldGrad)" stroke-width="2"/>
+                <circle cx="24" cy="24" r="2.5" fill="url(#envelopeGoldGrad)"/>
+              </svg>
+            </div>
+
+            <!-- Foil Light Sheen Sweep -->
+            <div class="letter-sheen"></div>
+
+            <!-- Letter Typography & Body -->
+            <div class="letter-content">
+              
+              <div class="letter-header">
+                <!-- Royal Monogram Crest Emblem on Letter -->
+                <div class="letter-monogram-badge">
+                  <svg class="letter-crest-svg" viewBox="0 0 100 100" fill="none">
+                    <circle cx="50" cy="50" r="46" stroke="url(#envelopeGoldGrad)" stroke-width="1.5" stroke-dasharray="2 2.5"/>
+                    <circle cx="50" cy="50" r="41" stroke="url(#envelopeGoldGrad)" stroke-width="0.8"/>
+                    <path d="M37,23 L43,14 L50,19 L57,14 L63,23 C55,24.5 45,24.5 37,23 Z" fill="url(#envelopeGoldGrad)"/>
+                    <circle cx="43" cy="13" r="1.3" fill="#FFF0BE"/>
+                    <circle cx="50" cy="18" r="1.3" fill="#FFF0BE"/>
+                    <circle cx="57" cy="13" r="1.3" fill="#FFF0BE"/>
+                    <text x="39" y="61" class="letter-char" text-anchor="middle">Z</text>
+                    <text x="50.5" y="56" class="letter-amp" text-anchor="middle">&amp;</text>
+                    <text x="61" y="62" class="letter-char" text-anchor="middle">S</text>
+                  </svg>
+                </div>
+
+                <p class="bismillah">{{ config.invitationNote.bismillah }}</p>
+                <p class="header-greeting">{{ config.invitationNote.headerGreeting }}</p>
+                <div class="royal-divider">
+                  <span class="divider-line"></span>
+                  <span class="royal-divider-icon">❦</span>
+                  <span class="divider-line"></span>
+                </div>
+              </div>
+
+              <div class="letter-body">
+                <p class="invitation-text">{{ config.invitationNote.formalInvitation }}</p>
+
+                <div class="couple-names">
+                  <h2 class="name groom">{{ config.couple.groom.fullName }}</h2>
+                  <div class="ampersand-wrap">
+                    <span class="ampersand">&</span>
+                  </div>
+                  <h2 class="name bride">{{ config.couple.bride.fullName }}</h2>
+                </div>
+
+                <p class="parents-text">{{ config.couple.groom.parents }} &nbsp;•&nbsp; {{ config.couple.bride.parents }}</p>
+
+                <div class="event-meta-card">
+                  <div class="meta-item">
+                    <span class="meta-label">Occasion</span>
+                    <span class="meta-val">Grand Walima Reception</span>
+                  </div>
+                  <div class="meta-sep"></div>
+                  <div class="meta-item">
+                    <span class="meta-label">Date & Time</span>
+                    <span class="meta-val">Dec 27, 2026 • 07:30 PM (IST)</span>
+                  </div>
+                  <div class="meta-sep"></div>
+                  <div class="meta-item">
+                    <span class="meta-label">City</span>
+                    <span class="meta-val">{{ config.date.city | slice:0:6 }}</span>
+                  </div>
+                </div>
+
+                <p class="closing-note">{{ config.invitationNote.closingWish }}</p>
+              </div>
+
+              <div class="letter-footer">
+                <button class="btn-enter-royal" (click)="enterCelebration(); $event.stopPropagation()">
+                  <span class="btn-glow"></span>
+                  <span class="btn-text">Enter The Royal Celebration</span>
+                  <span class="btn-arrow">⟶</span>
+                </button>
+                <p class="close-hint" (click)="closeEnvelope(); $event.stopPropagation()">
+                  <span>↺ Click outside to fold envelope</span>
+                </p>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Front Pocket Left & Right Fold Wings -->
+        <div class="pocket-wing left"></div>
+        <div class="pocket-wing right"></div>
+
+        <!-- 4. Front Pocket Bottom Flap (Overlapping with Gold Border Seams) -->
+        <div class="pocket-bottom">
+          <div class="pocket-bottom-bg">
+            <div class="pocket-pattern"></div>
+          </div>
+          <!-- Distinct Gold Seam along Bottom Pocket V-Fold -->
+          <svg class="pocket-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <path d="M0,100 L50,45 L100,100" fill="none" stroke="url(#envelopeGoldGrad)" stroke-width="2.5" vector-effect="non-scaling-stroke" />
+            <path d="M3,100 L50,49 L97,100" fill="none" stroke="rgba(252, 224, 155, 0.5)" stroke-width="1.2" stroke-dasharray="3 3" vector-effect="non-scaling-stroke" />
+          </svg>
+        </div>
+
+        <!-- 5. Master Top Triangular Flap (3D Hinge Flip with Crisp Closed Border) -->
+        <div class="flap-top" [class.unfolded]="isOpened()">
+          <!-- Front Face (Dark Velvet Wine with Radiant Gold Inlay Border) -->
+          <div class="flap-face flap-face-front">
+            <div class="flap-face-bg">
+              <div class="flap-pattern"></div>
+            </div>
+
+            <!-- Crisp Radiant Gold Foil Border along the Closed Flap Edges -->
+            <svg class="flap-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <!-- Outer glowing gold foil V-line -->
+              <path d="M0,0 L50,98 L100,0" fill="none" stroke="url(#envelopeGoldGrad)" stroke-width="3" vector-effect="non-scaling-stroke" />
+              <!-- Inner dashed royal gold stitching -->
+              <path d="M4,1 L50,91 L96,1" fill="none" stroke="rgba(252, 224, 155, 0.7)" stroke-width="1.2" stroke-dasharray="3 3" vector-effect="non-scaling-stroke" />
+            </svg>
+
+            <!-- Royal Filigree Ornament at Flap Point -->
+            <div class="flap-tip-crest">❦</div>
+          </div>
+
+          <!-- Back Face (Gold Silk Damask Lining revealed when flipped) -->
+          <div class="flap-face flap-face-back">
+            <div class="flap-face-bg">
+              <div class="flap-back-pattern"></div>
+            </div>
+            <svg class="flap-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <path d="M0,0 L50,98 L100,0" fill="none" stroke="url(#envelopeGoldGrad)" stroke-width="2" vector-effect="non-scaling-stroke" opacity="0.7"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 6. Royal Wax Seal & Bespoke Interlocking Z&S Monogram Logo -->
+        <div class="wax-seal-wrapper" 
+             [class.seal-broken]="isOpened()" 
+             (click)="openEnvelope(); $event.stopPropagation()" 
+             title="Click to unseal the royal invitation">
+          
+          <!-- Pulsing Golden Ripple Waves -->
+          <div class="seal-pulse-ring r1" *ngIf="!isOpened()"></div>
+          <div class="seal-pulse-ring r2" *ngIf="!isOpened()"></div>
+
+          <!-- Stamped Molten Wax Body -->
+          <div class="wax-stamp">
+            <div class="wax-scallops"></div>
+            
+            <!-- Metallic Specular Glint Beam across the seal -->
+            <div class="wax-shimmer"></div>
+
+            <div class="wax-rim">
+              <div class="wax-inner">
+                <!-- Bespoke Vector Royal Z&S Monogram Crest -->
+                <svg class="royal-crest-svg" viewBox="0 0 100 100" fill="none">
+                  <!-- Outer Beaded Circle -->
+                  <circle cx="50" cy="50" r="46" stroke="url(#envelopeGoldGrad)" stroke-width="1.4" stroke-dasharray="2 2.5"/>
+                  <circle cx="50" cy="50" r="42" stroke="url(#envelopeGoldGrad)" stroke-width="0.8" opacity="0.75"/>
+                  
+                  <!-- Imperial Royal Crown -->
+                  <path d="M37,23 L43,14 L50,19 L57,14 L63,23 C55,24.5 45,24.5 37,23 Z" fill="url(#envelopeGoldGrad)"/>
+                  <circle cx="43" cy="13" r="1.3" fill="#FFF0BE"/>
+                  <circle cx="50" cy="18" r="1.3" fill="#FFF0BE"/>
+                  <circle cx="57" cy="13" r="1.3" fill="#FFF0BE"/>
+
+                  <!-- Left & Right Royal Laurel Garlands -->
+                  <path d="M19,55 C16,42 20,31 28,24" stroke="url(#envelopeGoldGrad)" stroke-width="1.2" stroke-linecap="round"/>
+                  <path d="M16,43 Q20,40 18,36" stroke="url(#envelopeGoldGrad)" stroke-width="1.2" stroke-linecap="round"/>
+                  <path d="M19,51 Q23,48 22,44" stroke="url(#envelopeGoldGrad)" stroke-width="1.2" stroke-linecap="round"/>
+                  <path d="M81,55 C84,42 80,31 72,24" stroke="url(#envelopeGoldGrad)" stroke-width="1.2" stroke-linecap="round"/>
+                  <path d="M84,43 Q80,40 82,36" stroke="url(#envelopeGoldGrad)" stroke-width="1.2" stroke-linecap="round"/>
+                  <path d="M81,51 Q77,48 78,44" stroke="url(#envelopeGoldGrad)" stroke-width="1.2" stroke-linecap="round"/>
+
+                  <!-- Lower Ribbon & Gem -->
+                  <path d="M36,78 Q50,83 64,78" stroke="url(#envelopeGoldGrad)" stroke-width="1" stroke-linecap="round"/>
+                  <circle cx="50" cy="80.5" r="1.8" fill="url(#envelopeGoldGrad)"/>
+
+                  <!-- Star Accents -->
+                  <text x="24" y="66" fill="url(#envelopeGoldGrad)" font-size="6" text-anchor="middle">✦</text>
+                  <text x="76" y="66" fill="url(#envelopeGoldGrad)" font-size="6" text-anchor="middle">✦</text>
+
+                  <!-- Entwined Interlocking Z & S Monogram -->
+                  <g class="crest-monogram-group">
+                    <text x="39" y="61" class="crest-char char-z" text-anchor="middle">Z</text>
+                    <text x="50.5" y="56" class="crest-amp" text-anchor="middle">&amp;</text>
+                    <text x="61" y="62" class="crest-char char-s" text-anchor="middle">S</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <div class="wax-gloss"></div>
+          </div>
+
+          <!-- Golden Stardust Particle Burst when seal breaks -->
+          <div class="seal-burst-particles" *ngIf="isBurstActive()">
+            <span class="spark s1"></span>
+            <span class="spark s2"></span>
+            <span class="spark s3"></span>
+            <span class="spark s4"></span>
+            <span class="spark s5"></span>
+            <span class="spark s6"></span>
+            <span class="spark s7"></span>
+            <span class="spark s8"></span>
+            <span class="spark s9"></span>
+            <span class="spark s10"></span>
+            <span class="spark s11"></span>
+            <span class="spark s12"></span>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Helper Prompt Pill -->
+      <div class="open-prompt" *ngIf="!isOpened()" (click)="openEnvelope(); $event.stopPropagation()">
+        <span class="prompt-icon">✧</span>
+        <span class="prompt-text">Tap the Golden Wax Seal to Open</span>
+        <span class="prompt-icon">✧</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Shared SVG Gradients Definition -->
+  <svg width="0" height="0" class="svg-defs" aria-hidden="true">
+    <defs>
+      <linearGradient id="envelopeGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FFF0BE" />
+        <stop offset="35%" stop-color="#F5D77F" />
+        <stop offset="65%" stop-color="#D4AF37" />
+        <stop offset="100%" stop-color="#996E1B" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+</div>

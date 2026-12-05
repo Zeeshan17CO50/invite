@@ -1,0 +1,136 @@
+<section id="hero" class="hero-section">
+  
+  <!-- Subtle Floating Floral Petals -->
+  <div class="petals-container">
+    <div class="petal p1"></div>
+    <div class="petal p2"></div>
+    <div class="petal p3"></div>
+    <div class="petal p4"></div>
+    <div class="petal p5"></div>
+  </div>
+
+  <div class="container hero-container">
+    
+    <!-- Grand Royal Mughal Arch Frame -->
+    <div class="arch-frame">
+      
+      <!-- Top Ornament -->
+      <div class="arch-crown">
+        <svg class="crown-svg" viewBox="0 0 100 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M50 0L58 14H42L50 0Z" fill="#C5A059"/>
+          <path d="M50 14L65 24H35L50 14Z" fill="#AA771C"/>
+          <circle cx="50" cy="5" r="3" fill="#FDFBF7"/>
+          <circle cx="30" cy="18" r="2.5" fill="#C5A059"/>
+          <circle cx="70" cy="18" r="2.5" fill="#C5A059"/>
+        </svg>
+      </div>
+
+      <!-- Sacred Blessing -->
+      <div class="sacred-header">
+        <p class="bismillah-text">{{ config.invitationNote.bismillah }}</p>
+        <span class="sub-greeting">With the blessings of Almighty & our beloved Elders</span>
+      </div>
+
+      <div class="royal-divider">
+        <span class="royal-divider-icon">❦</span>
+      </div>
+
+      <!-- Invitation Tagline -->
+      <p class="hero-tagline">We joyously invite you to celebrate the union of</p>
+
+      <!-- Couple Regal Titles & Names -->
+      <div class="couple-display">
+        <div class="person groom">
+          <span class="royal-honorific">{{ config.couple.groom.title }}</span>
+          <h1 class="royal-name">{{ config.couple.groom.fullName }}</h1>
+        </div>
+
+        <div class="union-symbol">
+          <span class="script-and">&</span>
+          <div class="ring-ornament">💍</div>
+        </div>
+
+        <div class="person bride">
+          <span class="royal-honorific">{{ config.couple.bride.title }}</span>
+          <h1 class="royal-name">{{ config.couple.bride.fullName }}</h1>
+        </div>
+      </div>
+
+      <!-- Date & Auspicious Muhurat -->
+      <div class="date-badge">
+        <div class="badge-inner">
+          <span class="calendar-icon">✦</span>
+          <span class="date-text">{{ config.date.displayDate }}</span>
+          <span class="bullet">•</span>
+          <span class="muhurat-text">{{ config.date.auspiciousTime }}</span>
+          <span class="bullet">•</span>
+          <span class="tz-badge">{{ config.date.timezone }}</span>
+        </div>
+        <p class="city-text">{{ config.date.city }}</p>
+      </div>
+
+      <!-- Live Countdown Timer -->
+      <div class="countdown-wrapper">
+        <div class="countdown-title">
+          <span>Auspicious Celebration Begins In</span>
+        </div>
+
+        <div class="countdown-grid">
+          <div class="time-card">
+            <div class="number-circle">
+              <span class="num">{{ timeLeft().days }}</span>
+            </div>
+            <span class="label">Days</span>
+          </div>
+
+          <div class="separator">:</div>
+
+          <div class="time-card">
+            <div class="number-circle">
+              <span class="num">{{ timeLeft().hours }}</span>
+            </div>
+            <span class="label">Hours</span>
+          </div>
+
+          <div class="separator">:</div>
+
+          <div class="time-card">
+            <div class="number-circle">
+              <span class="num">{{ timeLeft().minutes }}</span>
+            </div>
+            <span class="label">Minutes</span>
+          </div>
+
+          <div class="separator">:</div>
+
+          <div class="time-card">
+            <div class="number-circle">
+              <span class="num">{{ timeLeft().seconds }}</span>
+            </div>
+            <span class="label">Seconds</span>
+          </div>
+        </div>
+
+        <!-- Timezone Indicator Tag -->
+        <div class="countdown-timezone-tag">
+          <span class="tz-pulse-dot"></span>
+          <span>Indian Standard Time (IST / UTC+5:30)</span>
+        </div>
+      </div>
+
+      <!-- Call to Actions -->
+      <div class="hero-actions">
+        <button class="btn-royal-gold" (click)="scrollTo('timeline')">
+          <span>View Royal Celebrations</span>
+          <span>📅</span>
+        </button>
+        <button class="btn-royal-outline" (click)="scrollTo('rsvp')">
+          <span>RSVP on WhatsApp</span>
+          <span>💬</span>
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+</section>

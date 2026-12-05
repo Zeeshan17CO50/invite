@@ -1,0 +1,75 @@
+<section id="timeline" class="timeline-section">
+  <div class="container">
+    
+    <!-- Section Heading -->
+    <div class="section-header">
+      <span class="sub-title">Royal Itinerary</span>
+      <h2 class="main-title">Grand Celebrations & Events</h2>
+      <div class="royal-divider">
+        <span class="royal-divider-icon">❦</span>
+      </div>
+      <p class="section-desc">Join us in celebrating each sacred ritual and unforgettable evening of grandeur.</p>
+    </div>
+
+    <!-- Timeline Cards -->
+    <div class="timeline-container">
+      
+      <div class="timeline-line"></div>
+
+      <div class="event-card" *ngFor="let item of config.timeline; let i = index; let isOdd = odd" [class.odd]="isOdd">
+        
+        <!-- Timeline Marker Point -->
+        <div class="event-marker">
+          <div class="marker-core">
+            <span class="marker-num">{{ i + 1 }}</span>
+          </div>
+        </div>
+
+        <!-- Event Content Box -->
+        <div class="event-content mughal-card">
+          
+          <div class="card-top">
+            <div class="date-tag">
+              <span class="icon">📅</span>
+              <span class="date">{{ item.date }}</span>
+              <span class="time">{{ item.time }}</span>
+            </div>
+
+            <div class="dress-code-badge" [style.border-color]="item.dressCodeColor">
+              <span class="color-dot" [style.background-color]="item.dressCodeColor"></span>
+              <span class="dress-text">{{ item.dressCode }}</span>
+            </div>
+          </div>
+
+          <h3 class="event-title">{{ item.title }}</h3>
+          <h4 class="event-subtitle">{{ item.subtitle }}</h4>
+          
+          <p class="event-desc">{{ item.description }}</p>
+
+          <div class="venue-info">
+            <span class="venue-icon">📍</span>
+            <div class="venue-details">
+              <strong class="venue-name">{{ item.venue }}</strong>
+              <span class="venue-address">{{ item.address }}</span>
+            </div>
+          </div>
+
+          <div class="event-actions">
+            <a [href]="item.mapLink" target="_blank" rel="noopener noreferrer" class="btn-action-map">
+              <span>Directions</span>
+              <span>↗</span>
+            </a>
+            <button class="btn-action-cal" (click)="addToCalendar(item)">
+              <span>Add to Calendar</span>
+              <span>+</span>
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>

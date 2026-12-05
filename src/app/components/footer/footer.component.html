@@ -1,0 +1,43 @@
+<footer class="royal-footer">
+  <div class="container">
+    
+    <!-- Top Ornament -->
+    <div class="footer-crest">
+      <div class="crest-monogram-circle">
+        <span>{{ config.couple.monogram }}</span>
+      </div>
+      <h3 class="footer-couple-names">{{ config.couple.groom.fullName }} & {{ config.couple.bride.fullName }}</h3>
+      <p class="footer-blessing">"May the union be blessed with eternal love, harmony, and prosperity."</p>
+    </div>
+
+    <!-- Hashtags -->
+    <div class="hashtag-section">
+      <span class="tag-label">Celebrate with our Official Wedding Hashtags:</span>
+      <div class="tags-container">
+        <button class="hashtag-btn" (click)="copyHashtag()">
+          <span>{{ config.couple.hashtag }}</span>
+          <span class="copy-hint">{{ isHashtagCopied() ? '✓ Copied!' : '📋' }}</span>
+        </button>
+        <span class="hashtag-badge">{{ config.couple.secondaryHashtag }}</span>
+      </div>
+    </div>
+
+    <div class="footer-divider"></div>
+
+    <!-- Family Acknowledgement & Credits -->
+    <div class="footer-bottom">
+      <p class="family-note">
+        Warmly awaiting your gracious presence — <strong>The Siddique & Khan Families</strong>
+      </p>
+      
+      <p class="host-note">
+        Crafted with love for our beloved brother's wedding celebration.
+      </p>
+
+      <button class="btn-top" (click)="scrollToTop()" aria-label="Scroll back to top">
+        <span>▲ Return to Top</span>
+      </button>
+    </div>
+
+  </div>
+</footer>

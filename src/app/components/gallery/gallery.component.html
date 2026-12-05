@@ -1,0 +1,55 @@
+<section id="gallery" class="gallery-section">
+  <div class="container">
+    
+    <!-- Section Heading -->
+    <div class="section-header">
+      <span class="sub-title">Moments of Joy</span>
+      <h2 class="main-title">Royal Photo Gallery</h2>
+      <div class="royal-divider">
+        <span class="royal-divider-icon">❦</span>
+      </div>
+      <p class="section-desc">Glimpses of love, laughter, and timeless traditions captured in golden light.</p>
+    </div>
+
+    <!-- Category Filters -->
+    <div class="gallery-filters">
+      <button class="filter-btn" [class.active]="activeCategory() === 'all'" (click)="setCategory('all')">All Moments</button>
+      <button class="filter-btn" [class.active]="activeCategory() === 'prewedding'" (click)="setCategory('prewedding')">Pre-Wedding</button>
+      <button class="filter-btn" [class.active]="activeCategory() === 'ceremony'" (click)="setCategory('ceremony')">Rituals</button>
+      <button class="filter-btn" [class.active]="activeCategory() === 'reception'" (click)="setCategory('reception')">Reception</button>
+      <button class="filter-btn" [class.active]="activeCategory() === 'candid'" (click)="setCategory('candid')">Candids</button>
+    </div>
+
+    <!-- Gallery Grid -->
+    <div class="gallery-grid">
+      <div class="gallery-item" *ngFor="let photo of filteredGallery" (click)="openLightbox(photo)">
+        <div class="item-inner">
+          <img [src]="photo.thumbnail" [alt]="photo.title" loading="lazy" class="item-img" (error)="onImgError($event)">
+          <div class="item-overlay">
+            <span class="overlay-icon">🔍</span>
+            <span class="overlay-title">{{ photo.title }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox-modal" *ngIf="selectedImage()" (click)="closeLightbox()">
+    <div class="lightbox-content" (click)="$event.stopPropagation()">
+      <button class="lightbox-close" (click)="closeLightbox()" aria-label="Close Lightbox">✕</button>
+      
+      <button class="lightbox-nav prev" (click)="prevImage()" aria-label="Previous Photo">❮</button>
+      <button class="lightbox-nav next" (click)="nextImage()" aria-label="Next Photo">❯</button>
+
+      <div class="image-frame">
+        <img [src]="selectedImage()?.url" [alt]="selectedImage()?.title" class="lightbox-img" (error)="onImgError($event)">
+        <div class="caption-bar">
+          <span class="caption-title">{{ selectedImage()?.title }}</span>
+          <span class="caption-category">{{ selectedImage()?.category | uppercase }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,300 @@
+.timeline-section {
+  padding: 6rem 0;
+  background: var(--ivory-100);
+  position: relative;
+}
+
+.timeline-container {
+  position: relative;
+  max-width: 960px;
+  margin: 3.5rem auto 0;
+  padding: 1rem 0;
+
+  .timeline-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    background: linear-gradient(180deg, transparent, var(--gold-primary) 15%, var(--gold-primary) 85%, transparent);
+    overflow: hidden;
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: -120px;
+      left: -2px;
+      width: 6px;
+      height: 120px;
+      background: linear-gradient(180deg, transparent, #fff0be 50%, var(--gold-primary) 80%, transparent);
+      filter: drop-shadow(0 0 6px rgba(245, 215, 127, 0.9));
+      animation: timelineFlow 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    @media (max-width: 768px) {
+      left: 24px;
+    }
+  }
+}
+
+.event-card {
+  position: relative;
+  display: flex;
+  margin-bottom: 3.5rem;
+  width: 100%;
+
+  .event-marker {
+    position: absolute;
+    left: 50%;
+    top: 24px;
+    transform: translateX(-50%);
+    z-index: 2;
+
+    .marker-core {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--ivory-50);
+      border: 2px solid var(--gold-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(197, 160, 89, 0.35);
+      position: relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset: -6px;
+        border-radius: 50%;
+        border: 1.5px solid rgba(212, 175, 55, 0.6);
+        animation: markerRadar 3s ease-in-out infinite;
+      }
+
+      &:hover {
+        transform: scale(1.12);
+        box-shadow: 0 6px 20px rgba(212, 175, 55, 0.6);
+      }
+
+      .marker-num {
+        font-family: var(--font-heading);
+        font-weight: 700;
+        color: var(--royal-wine);
+        font-size: 0.95rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      left: 24px;
+      top: 15px;
+      .marker-core {
+        width: 36px;
+        height: 36px;
+        .marker-num { font-size: 0.8rem; }
+      }
+    }
+  }
+
+  .event-content {
+    width: 44%;
+    position: relative;
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+
+    &:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold-primary);
+      box-shadow: 0 15px 35px rgba(61, 18, 31, 0.12), 0 0 20px rgba(212, 175, 55, 0.25);
+    }
+
+    @media (max-width: 768px) {
+      width: calc(100% - 56px);
+      margin-left: 56px !important;
+    }
+  }
+
+  /* Alternating left and right layout */
+  &:not(.odd) {
+    justify-content: flex-start;
+    .event-content {
+      margin-right: auto;
+    }
+  }
+
+  &.odd {
+    justify-content: flex-end;
+    .event-content {
+      margin-left: auto;
+    }
+  }
+}
+
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+
+  .date-tag {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.8rem;
+
+    .icon {
+      font-size: 0.9rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .date {
+      font-weight: 700;
+      color: var(--royal-wine);
+      letter-spacing: 0.04em;
+    }
+
+    .time {
+      color: var(--charcoal-600);
+      font-size: 0.75rem;
+    }
+  }
+
+  .dress-code-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--ivory-200);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    border-radius: 16px;
+    padding: 0.25rem 0.65rem;
+    font-size: 0.7rem;
+
+    .color-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .dress-text {
+      color: var(--charcoal-800);
+      font-weight: 500;
+    }
+  }
+}
+
+.event-title {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  color: var(--royal-wine);
+  margin-bottom: 0.2rem;
+  letter-spacing: 0.04em;
+}
+
+.event-subtitle {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--gold-dark);
+  margin-bottom: 0.75rem;
+  font-weight: 500;
+}
+
+.event-desc {
+  font-size: 0.88rem;
+  color: var(--charcoal-600);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.venue-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  background: var(--ivory-100);
+  border-radius: 6px;
+  padding: 0.65rem 0.85rem;
+  margin-bottom: 1.1rem;
+
+  .venue-icon {
+    font-size: 1rem;
+  }
+
+  .venue-details {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.8rem;
+
+    .venue-name {
+      color: var(--charcoal-900);
+    }
+
+    .venue-address {
+      color: var(--charcoal-600);
+    }
+  }
+}
+
+.event-actions {
+  display: flex;
+  gap: 0.75rem;
+
+  @media (max-width: 480px) {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .btn-action-map,
+  .btn-action-cal {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.55rem 0.85rem;
+    font-size: 0.75rem;
+    font-family: var(--font-heading);
+    letter-spacing: 0.06em;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.25s ease;
+  }
+
+  .btn-action-map {
+    background: var(--gold-gradient);
+    color: var(--charcoal-900);
+    border: none;
+    font-weight: 600;
+
+    &:hover {
+      filter: brightness(1.05);
+      transform: translateY(-2px);
+    }
+  }
+
+  .btn-action-cal {
+    background: transparent;
+    border: 1px solid var(--gold-primary);
+    color: var(--royal-wine);
+    font-weight: 600;
+
+    &:hover {
+      background: var(--ivory-200);
+      border-color: var(--royal-wine);
+      transform: translateY(-2px);
+    }
+  }
+}
+
+@keyframes timelineFlow {
+  0% { top: -120px; opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+@keyframes markerRadar {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.25); opacity: 0.15; }
+}

@@ -1,0 +1,108 @@
+<section id="rsvp" class="rsvp-section">
+  <div class="container">
+
+    <!-- Section Heading -->
+    <div class="section-header">
+      <span class="sub-title">Your Gracious Presence</span>
+      <h2 class="main-title">Royal RSVP & Wishes</h2>
+      <div class="royal-divider">
+        <span class="royal-divider-icon">❦</span>
+      </div>
+      <p class="section-desc">Kindly respond by December 15, 2026, to help us curate your royal hospitality.</p>
+    </div>
+
+    <!-- RSVP Container -->
+    <div class="rsvp-box mughal-card">
+
+      <div class="rsvp-intro">
+        <span class="badge">Instant WhatsApp RSVP</span>
+        <p class="intro-text">Fill in your details below. Clicking the button opens WhatsApp with your pre-formatted
+          confirmation message directly to the family.</p>
+      </div>
+
+      <form (ngSubmit)="sendRsvpWhatsApp()" class="rsvp-form">
+
+        <!-- Error Alert -->
+        <div class="error-alert" *ngIf="errorMessage()">
+          <span>⚠️ {{ errorMessage() }}</span>
+        </div>
+
+        <!-- Full Name -->
+        <div class="form-group">
+          <label for="guestName">Your Full Name / Family Title *</label>
+          <input type="text" id="guestName" [(ngModel)]="guestName" name="guestName"
+            placeholder="e.g. Mr. Azam Siddique & Family" class="form-control" required>
+        </div>
+
+        <!-- Attendance Radio -->
+        <div class="form-group">
+          <label>Will you be gracing the occasion? *</label>
+          <div class="radio-options">
+            <label class="radio-card" [class.selected]="attendanceStatus === 'attending'">
+              <input type="radio" [(ngModel)]="attendanceStatus" name="attendanceStatus" value="attending">
+              <span class="radio-indicator"></span>
+              <div class="radio-label">
+                <strong>Joyfully Attending</strong>
+                <small>Looking forward to celebrations</small>
+              </div>
+            </label>
+
+            <label class="radio-card" [class.selected]="attendanceStatus === 'declined'">
+              <input type="radio" [(ngModel)]="attendanceStatus" name="attendanceStatus" value="declined">
+              <span class="radio-indicator"></span>
+              <div class="radio-label">
+                <strong>Regretfully Declining</strong>
+                <small>Sending warmest prayers & love</small>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Conditional Attendance details -->
+        <div class="conditional-fields" *ngIf="attendanceStatus === 'attending'">
+
+          <!-- Number of Guests -->
+          <div class="form-group">
+            <label for="guestCount">Number of Family Members Attending</label>
+            <select id="guestCount" [(ngModel)]="guestCount" name="guestCount" class="form-control">
+              <option [ngValue]="1">1 Guest</option>
+              <option [ngValue]="2">2 Guests</option>
+              <option [ngValue]="3">3 Guests</option>
+              <option [ngValue]="4">4 Guests</option>
+              <option [ngValue]="5">5 Guests</option>
+              <option [ngValue]="6">6+ Family Entourage</option>
+            </select>
+          </div>
+
+          <!-- Functions Attending -->
+          <div class="form-group">
+            <label for="selectedEvents">Function You Will Attend</label>
+            <select id="selectedEvents" [(ngModel)]="selectedEvents" name="selectedEvents" class="form-control">
+              <option value="Grand Walima Reception (Sunday, Dec 27, 2026)">Grand Walima Reception (Sunday, Dec 27,
+                2026)</option>
+            </select>
+          </div>
+
+        </div>
+
+        <!-- Warm Wishes -->
+        <div class="form-group">
+          <label for="wishes">Blessings & Special Message for the Couple</label>
+          <textarea id="wishes" [(ngModel)]="wishes" name="wishes" rows="3"
+            placeholder="Write your prayers, blessings, or food preferences..." class="form-control"></textarea>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="form-actions">
+          <button type="submit" class="btn-whatsapp">
+            <span class="wa-icon">💬</span>
+            <span>Send RSVP via WhatsApp</span>
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+</section>

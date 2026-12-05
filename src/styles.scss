@@ -1,0 +1,301 @@
+/* ==========================================================================
+   Royal Mughal × Ivory Champagne Global Stylesheet
+   ========================================================================== */
+
+:root {
+  /* Colors */
+  --ivory-50: #FFFDF9;
+  --ivory-100: #FAF5EB;
+  --ivory-200: #F3EBD9;
+  --ivory-300: #E7DAC1;
+  --ivory-surface: #FDFBF7;
+
+  --gold-50: #FCF8ED;
+  --gold-100: #F7EDB8;
+  --gold-200: #EED77A;
+  --gold-300: #DEBF49;
+  --gold-primary: #C5A059;
+  --gold-dark: #96752C;
+  --gold-deep: #6D531C;
+
+  --royal-wine: #3D121F;
+  --royal-wine-light: #5A1E31;
+  --royal-emerald: #133927;
+  --royal-emerald-light: #1E4E37;
+  
+  --charcoal-900: #1B1816;
+  --charcoal-800: #292421;
+  --charcoal-600: #554D47;
+  --charcoal-400: #887E76;
+
+  /* Gradients */
+  --gold-gradient: linear-gradient(135deg, #F5D77F 0%, #D4AF37 50%, #AA7A1E 100%);
+  --gold-gradient-soft: linear-gradient(135deg, rgba(245, 215, 127, 0.2) 0%, rgba(212, 175, 55, 0.1) 100%);
+  --royal-gradient: linear-gradient(135deg, #3D121F 0%, #200810 100%);
+  --ivory-gradient: linear-gradient(180deg, #FAF5EB 0%, #F5ECDD 100%);
+  --gold-border-gradient: linear-gradient(90deg, transparent, #D4AF37, #FBE89C, #D4AF37, transparent);
+
+  /* Shadows */
+  --shadow-subtle: 0 4px 20px rgba(61, 18, 31, 0.05);
+  --shadow-card: 0 12px 36px rgba(61, 18, 31, 0.08), 0 2px 8px rgba(197, 160, 89, 0.15);
+  --shadow-royal: 0 20px 50px rgba(32, 8, 16, 0.18), 0 0 25px rgba(212, 175, 55, 0.25);
+
+  /* Fonts */
+  --font-heading: 'Cinzel', 'Playfair Display', serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-script: 'Great Vibes', cursive;
+  --font-body: 'Montserrat', system-ui, -apple-system, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--ivory-100);
+  color: var(--charcoal-800);
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Subtle Mughal Jaali Pattern Overlay for Entire Body */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.035;
+  background-image: radial-gradient(#C5A059 1px, transparent 1px), radial-gradient(#C5A059 1px, #FAF5EB 1px);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+/* Custom Royal Scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: var(--ivory-200);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--gold-dark), var(--gold-primary));
+  border-radius: 6px;
+  border: 2px solid var(--ivory-200);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--royal-wine);
+}
+
+/* Typography Helpers */
+.font-heading {
+  font-family: var(--font-heading);
+  letter-spacing: 0.08em;
+}
+
+.font-script {
+  font-family: var(--font-script);
+  font-weight: 400;
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.gold-text {
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+.text-wine {
+  color: var(--royal-wine);
+}
+
+/* Royal Ornaments & Dividers */
+.royal-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 1.5rem auto;
+  gap: 1rem;
+  width: 100%;
+  max-width: 320px;
+}
+
+.royal-divider::before,
+.royal-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+}
+
+.royal-divider-icon {
+  color: var(--gold-primary);
+  display: inline-flex;
+  align-items: center;
+  font-size: 1.25rem;
+  animation: dividerPulse 3.5s ease-in-out infinite;
+}
+
+@keyframes dividerPulse {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 2px rgba(212, 175, 55, 0.3)); }
+  50% { transform: scale(1.18); filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.8)); }
+}
+
+/* Buttons */
+.btn-royal-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 2rem;
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--charcoal-900);
+  background: var(--gold-gradient);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(197, 160, 89, 0.35);
+  transition: all 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+  text-decoration: none;
+}
+
+.btn-royal-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(197, 160, 89, 0.5);
+  filter: brightness(1.05);
+}
+
+.btn-royal-gold::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -100%;
+  width: 50%;
+  height: 200%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: rotate(25deg);
+  animation: btnSweep 4.5s ease-in-out infinite;
+}
+
+@keyframes btnSweep {
+  0%, 75% { left: -100%; }
+  100% { left: 160%; }
+}
+
+.btn-royal-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.8rem;
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--royal-wine);
+  background: transparent;
+  border: 1.5px solid var(--gold-primary);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.btn-royal-outline:hover {
+  background: var(--royal-wine);
+  color: var(--ivory-50);
+  border-color: var(--royal-wine);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(61, 18, 31, 0.25);
+}
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+
+  @media (max-width: 480px) {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+/* Form Inputs Mobile Optimization - Prevents auto-zoom in iOS Safari */
+input, select, textarea {
+  font-size: 16px !important;
+}
+
+/* Mughal Card */
+.mughal-card {
+  background: var(--ivory-surface);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 8px;
+  position: relative;
+  padding: 2.2rem;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.mughal-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-royal);
+  border-color: rgba(212, 175, 55, 0.6);
+}
+
+/* Mughal Arch Silhouette Utility */
+.mughal-arch-frame {
+  position: relative;
+  border: 2px solid var(--gold-primary);
+  border-radius: 120px 120px 8px 8px;
+  padding: 8px;
+  background: linear-gradient(180deg, rgba(212, 175, 55, 0.08) 0%, transparent 100%);
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
